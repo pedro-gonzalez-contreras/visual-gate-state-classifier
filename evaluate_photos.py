@@ -1,4 +1,4 @@
-"""Compare recovered models on authorized gate crops."""
+"""Compare gate classifiers on individual gate crops."""
 import argparse
 import hashlib
 import json
@@ -69,7 +69,7 @@ def main():
             row['geometry'] = {'label': result.decision, 'reason': result.reason}
         methods.append('geometry')
     results = {view: {method: metrics([r for r in rows if r['view']==view], method) for method in methods} for view in ['crop']}
-    payload = {'protocol': 'Descriptive evaluation on owner photos already explored in development. One authorized gate crop per capture. No fitting or tuning in this script.',
+    payload = {'protocol': 'One gate per photo. I used these photos during development and kept the weights and thresholds fixed for this comparison.',
                'geometry_max_side': 640 if args.geometry else None,
                'models': models, 'metrics': results, 'images': rows}
     args.output.parent.mkdir(parents=True, exist_ok=True)

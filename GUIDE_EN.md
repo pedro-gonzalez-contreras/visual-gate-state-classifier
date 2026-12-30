@@ -1,14 +1,18 @@
 # Usage guide
 
-## Inspect the results
+I cropped each photo to show one gate. If your photo contains several gates, use `--crop` to select one.
 
-Open `results/gallery.html` in a browser. It works offline and needs no model weights. Filter examples where at least one method makes an error.
+## Explore the results
 
-The dataset contains 20 authorized gate crops. They were already explored during development. Treat this as a descriptive error analysis, not a fresh independent test. ResNet18 gets 13/20 crops correct but detects only 2/9 open gates. An always-closed baseline gets 11/20 correct.
+Open `results/gallery.html` in a browser and filter for images where at least one method made a mistake. The gallery works offline without Python or model weights.
+
+I'd start with `gate_14`. The gate is open, but ResNet18 gave it a 98% score for closed. Compare its [Grad-CAM overlay](assets/gradcam/open_gates.png) with `gate_12`, which the model classified correctly.
+
+I used these 20 photos during development. I'd need photos from new locations to measure how well the models generalize.
 
 ## Run a prediction
 
-Use Python 3.11 and install the requirements as described in the README. Neural inference requires a compatible local checkpoint; trained checkpoints are excluded from the public package.
+Follow the [installation instructions](README.md#installation) with Python 3.11. Neural inference requires a compatible checkpoint. The weights are stored separately and aren't included in this repository.
 
 ```bash
 python demo.py --image "PhotosInTheWild/open/gate_12.jpg" --weights models/resnet18_cv_best_fold_state.pth --output outputs/example
@@ -23,12 +27,12 @@ python evaluate_photos.py --photos PhotosInTheWild --weights models/resnet18_cv_
 python gallery.py --photos PhotosInTheWild --results outputs/photos_evaluation.json --output outputs/gallery.html
 ```
 
-This script performs inference without retraining or threshold selection. It evaluates gate crops. The geometric comparison uses a fixed maximum side of 640 pixels. The recovered neural checkpoints use grayscale notebook preprocessing.
+For this comparison I limited the longest side to 640 pixels for the geometric method and used grayscale images for both networks. The evaluation keeps the weights and thresholds fixed.
 
-## Publication boundary
+## Try the geometric method without weights
 
-Only `PhotosInTheWild` photographs are included with their owner's permission. `photos_manifest.json` records public crop IDs and hashes. The private training images, task documents, original notebooks and checkpoints are excluded. Code is MIT licensed; photographs retain their own copyright.
+```bash
+python geometry_gap.py --data-root PhotosInTheWild --output-root outputs/geometry --limit 1
+```
 
-## Limitations
-
-This is a classifier for a supplied gate image, not a gate detector. Backgrounds and different viewpoints cause substantial errors. Recovered weights are evaluated as they are: fixing best-epoch saving does not repair an existing checkpoint. Stronger claims require more scenes, persistent scene-level splits, correct retraining and a new evaluation session.
+This command uses the original resolution. Results can vary with image scale.

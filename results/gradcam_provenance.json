@@ -1,12 +1,12 @@
 {
-  "method": "Grad-CAM on the predicted class logit using the locally recovered ResNet18 checkpoint",
+  "method": "Grad-CAM on the predicted class logit using the ResNet18 checkpoint",
   "layer": "layer4[-1]",
   "alignment": "Both heatmap and grayscale background use the same 224 by 224 input.",
   "figures": [
     {
       "file": "assets/gradcam/closed_gates.png",
       "sha256": "944a5576b15c0fa9fd0430e6efe5596182a214ed708444fd03fb88e4983d0082",
-      "authorized_source_photos": [
+      "source_photos": [
         {
           "image": "PhotosInTheWild/closed/gate_01.jpg",
           "sha256": "caef4ce178acd7f7c0f71277a0ed7fbe7946632ba0ab0f8497fa7ed502146a91"
@@ -56,7 +56,7 @@
     {
       "file": "assets/gradcam/open_gates.png",
       "sha256": "4222b0536d1eb7748b2971802db27b2fead63e4fe526dc0e38209efb0af1be2f",
-      "authorized_source_photos": [
+      "source_photos": [
         {
           "image": "PhotosInTheWild/open/gate_12.jpg",
           "sha256": "f79f7d3d2efebccd26484588cd3a34fc35eff0c1eb60719c5be54f2b80b4e8eb"

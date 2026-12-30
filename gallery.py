@@ -43,7 +43,7 @@ body{font:16px system-ui;background:#f4f6fa;color:#17233a;max-width:1250px;margi
 table{border-collapse:collapse;background:white}td,th{padding:9px 20px;border-bottom:1px solid #ddd;text-align:left}
 nav{margin:24px 0;display:flex;gap:18px}select{font:inherit;padding:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 article{background:white;border-radius:12px;padding:14px;overflow:hidden}article img{width:100%;height:280px;object-fit:contain;background:#edf0f5}h3{font-size:13px;overflow-wrap:anywhere}.ok{color:#145c3d}.error{color:#b32929}p{line-height:1.5}article[hidden]{display:none}
-</style><h1>Gate state: owner-photo evaluation</h1><p>One gate crop per capture. These examples were already explored during development; this is a descriptive comparison, not an independent test.</p>
+</style><h1>Open or closed?</h1><p>I compared the predictions for each gate with my labels. Select the filter below to see where at least one method got the gate state wrong.</p>
 <table><tr><th>View</th><th>Method</th><th>Correct</th><th>Accuracy</th></tr>''' + table + '''</table>
 <nav><label><input id="errors" type="checkbox"> Only examples with an error</label></nav><section class="grid">''' + ''.join(cards) + '''</section>
 <script>const errors=document.querySelector('#errors');function filter(){document.querySelectorAll('article').forEach(x=>x.hidden=(errors.checked&&x.dataset.wrong!=='true'))}errors.onchange=filter;filter();</script></html>'''

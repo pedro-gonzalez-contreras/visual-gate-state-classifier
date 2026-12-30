@@ -1,16 +1,18 @@
 # Guía de uso
 
-El proyecto compara la clasificación abierta/cerrada de barreras de acceso. La entrada debe mostrar una barrera o su recorte. No localiza automáticamente todas las puertas de una escena.
+Para comparar los tres métodos, recorté mis fotos de forma que en cada imagen se viera una sola puerta. Si tu foto contiene varias, selecciona una con la opción `--crop`.
 
-## Ver la demostración
+## Explorar los resultados
 
-Abre `results/gallery.html` para ver los veinte recortes y filtrar los errores sin instalar Python ni descargar los pesos.
+Abre `results/gallery.html` en el navegador. Puedes filtrar las fotos en las que falló al menos un método sin instalar Python ni descargar los pesos.
 
-ResNet18 acierta 13 de los 20 recortes (65%), frente a 11/20 de una regla que siempre responde «cerrada». Solo detecta 2 de las 9 abiertas. La red pequeña acierta 6/20 y el método geométrico 11/20. Los recortes ya se usaron durante el desarrollo.
+Te recomiendo empezar por `gate_14`. La puerta está abierta, pero ResNet18 le asignó una puntuación del 98 % a «cerrada». En el [mapa de Grad-CAM](assets/gradcam/open_gates.png) puedes comparar las zonas que más influyeron en esa predicción con las de `gate_12`, que sí clasificó bien.
+
+Usé estas 20 fotos durante el desarrollo. Para evaluar el rendimiento en lugares nuevos tendría que repetir la prueba con fotos de otras ubicaciones.
 
 ## Ejecutar una predicción
 
-Instala Python 3.11 y sigue los pasos de instalación del README. Necesitas un checkpoint compatible guardado localmente; los pesos no se incluyen en la carpeta pública.
+Sigue los pasos de instalación del [README](README.md) con Python 3.11. Necesitas un archivo de pesos compatible para ejecutar la red. Los pesos se guardan por separado y no están incluidos en el repositorio.
 
 ```bash
 python demo.py --image "PhotosInTheWild/open/gate_12.jpg" --weights models/resnet18_cv_best_fold_state.pth --output outputs/ejemplo
@@ -25,12 +27,12 @@ python evaluate_photos.py --photos PhotosInTheWild --weights models/resnet18_cv_
 python gallery.py --photos PhotosInTheWild --results outputs/photos_evaluation.json --output outputs/gallery.html
 ```
 
-El método geométrico utiliza imágenes de hasta 640 píxeles de lado mayor en esta comparación. Los dos modelos utilizan el preprocesado en gris del cuaderno. No se realiza entrenamiento ni ajuste de umbrales durante la evaluación.
+En esta comparación limité el lado mayor de las imágenes a 640 píxeles para el método geométrico. Para las dos redes usé imágenes en escala de grises. La evaluación mantiene fijos los pesos y los umbrales.
 
-## Qué se puede publicar
+## Probar el método geométrico sin pesos
 
-Solo se incluyen 20 recortes autorizados de PhotosInTheWild, sin metadatos de captura. Las fotos mantienen sus derechos de autor. La licencia MIT se aplica al código.
+```bash
+python geometry_gap.py --data-root PhotosInTheWild --output-root outputs/geometry --limit 1
+```
 
-## Qué falta mejorar
-
-La caída de rendimiento entre los datos de desarrollo y las fotos propias indica un problema de generalización. Antes de ofrecer una aplicación fiable, hacen falta más escenas, separación por escena/sesión, reentrenamiento con estados guardados correctamente y una evaluación nueva. Las correcciones del código no cambian retroactivamente los pesos recuperados.
+Este comando usa la resolución original. El resultado puede variar con la escala.

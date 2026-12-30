@@ -37,12 +37,12 @@ def main():
     parser.add_argument('--data-root', required=True, type=Path)
     parser.add_argument('--weights', required=True, type=Path)
     parser.add_argument('--source', choices=['project', 'personal'], required=True,
-                        help='Private original data or separately evaluated owner photographs.')
+                        help='Use the project split or evaluate all personal photos together.')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     metadata = torch.load(args.weights, map_location='cpu', weights_only=True)
     if args.source == 'project' and 'model_name' not in metadata:
-        parser.error('Reconstructed 70/15/15 partitions apply only to the legacy checkpoint. Use evaluate_photos.py for recovered cross-validation weights.')
+        parser.error('Reconstructed 70/15/15 partitions apply only to the legacy checkpoint. Use evaluate_photos.py for cross-validation weights.')
     args.output = args.output or Path('outputs')/(args.source+'_evaluation.json')
     paths = [p for label in ['open', 'closed'] for p in sorted((args.data_root/label).glob('*.jpg'))]
     if not paths:
@@ -76,8 +76,8 @@ def main():
                           for method in ['resnet18', 'geometry']}
     checkpoint = torch.load(args.weights, map_location='cpu', weights_only=True)
     protocol = ('Reconstructed notebook split: sorted open then closed, stratified 70/15/15, seed 42. Original membership was not saved; matching recorded metrics does not prove split provenance.'
-                if args.source == 'project' else 'Separate owner-photo evaluation. No fitting, split selection or threshold tuning. Independence depends on how this model was trained and selected; the source flag alone does not establish it.')
-    payload = {'status': 'Development evaluation; publication requires checking the data source.',
+                if args.source == 'project' else 'I evaluated all photos together without fitting the model or tuning thresholds.')
+    payload = {'status': 'Development evaluation.',
                'dataset_source': args.source, 'split_protocol': protocol,
                'class_counts': dict(Counter(labels)), 'exact_duplicates': [v for v in hashes.values() if len(v)>1],
                'weights_sha256': hashlib.sha256(args.weights.read_bytes()).hexdigest(),

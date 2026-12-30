@@ -1,58 +1,49 @@
 # Visual Gate State Classifier
 
-Classifying ticket gates as **open** or **closed**, with a reproducible comparison of a fine-tuned ResNet18, a compact CNN and a geometric baseline.
+[Guía en español](GUIA_ES.md) · [English guide](GUIDE_EN.md)
 
-**Seven errors tell the same story.** On 20 owner-supplied crops, ResNet18 classified all 11 closed gates correctly and only 2 of 9 open gates. Its 65% accuracy is ten percentage points above always predicting closed. For an application that needs to find open gates, the more revealing number is **22% recall for the open class**.
+I wanted to see how well a classifier could tell whether a ticket gate was open from a single photo. I fine-tuned ResNet18, trained a smaller CNN and compared both with a geometric rule based on symmetry and the gap between the gate panels.
 
-| Actual state | Predicted open | Predicted closed |
-|---|---:|---:|
-| Open | 2 | 7 |
-| Closed | 0 | 11 |
+I took 20 photos and cropped each one to show a single gate. **ResNet18 correctly classified all 11 closed gates but missed 7 of the 9 open ones.** That gave me 65% accuracy and just 22% recall for open gates.
 
-Read the heatmaps below alongside this table. In particular, compare the surroundings of the two correctly identified open gates with the seven misses.
+## What did ResNet18 pick up on?
 
-This project explores what happens when models trained on small gate crops encounter photographs taken in a different environment. It is an experimental computer vision project, not a reliable access-control system. It classifies the supplied image or crop; it does not detect individual gates in a scene.
+I used [Grad-CAM](gradcam.py) to see which parts of each image contributed to the predicted class. I took the feature maps from the last residual block (`layer4[-1]`) and weighted them using the gradients of the predicted class score. Each overlay shows the grayscale crop the network saw. I normalized each heatmap separately, so the colors show relative importance within that image.
 
-## Looking inside the model: Grad-CAM
+### Open gates
 
-Beyond training and comparing classifiers, the project investigates **which image regions contribute to a prediction**. The original research notebook implements Grad-CAM on the last ResNet18 residual block (`layer4[-1]`), using gradients of the predicted class score to weight its feature maps.
+![Grad-CAM for nine open gates. ResNet18 identified gate_12 and gate_20 as open.](assets/gradcam/open_gates.png)
 
-The figures were recomputed from the recovered ResNet18 weights using [gradcam.py](gradcam.py). Each title shows the public crop ID, true state and prediction. The gallery and figures use the same twenty authorized crops.
+Compare [gate_12](PhotosInTheWild/open/gate_12.jpg) and [gate_14](PhotosInTheWild/open/gate_14.jpg). Both gates are open. ResNet18 gave the first a 73% score for open and the second a **98% score for closed**. These are softmax scores, so a high score can still accompany a wrong prediction.
 
-### Closed gates — inspecting successful predictions
+In several of the mistakes, the heatmap highlights signs or side panels. To check how much those details influence the prediction, I'd mask them one at a time and measure the change in the open score.
 
-![Grad-CAM analysis of all 11 closed owner-photo crops, with true and predicted labels](assets/gradcam/closed_gates.png)
+### Closed gates
 
-All 11 closed crops are classified correctly. Strong activations appear around gate panels, their markings and nearby structures. This helps examine whether the model responds to the barrier itself or to surrounding visual cues.
+![Grad-CAM for the eleven closed gates, all classified correctly](assets/gradcam/closed_gates.png)
 
-### Open gates — understanding failure cases
+The maps highlight parts of the barriers as well as nearby structures. I wanted to check the correct predictions too, since the model could use the same background clues in both cases.
 
-![Grad-CAM analysis of all 9 open owner-photo crops, including seven incorrect closed predictions](assets/gradcam/open_gates.png)
+## How the methods compare
 
-Only 2 of these 9 open crops are classified correctly. Several incorrect predictions show strong activation near signs and side panels. **This suggests a possible reliance on contextual cues**, which would need controlled occlusion or counterfactual experiments to verify. The failure cases motivate collecting more varied scenes and evaluating across capture sessions.
+| Method | Open gates identified | Closed gates identified | Accuracy |
+|---|---:|---:|---:|
+| ResNet18 | 2/9 | 11/11 | 65% |
+| SmallGateCNN | 6/9 | 0/11 | 30% |
+| Symmetry and gap | 4/9 | 7/11 | 55% |
+| Always predict closed | 0/9 | 11/11 | 55% |
 
-Warmer regions contribute more strongly to the predicted class. Each map is normalized independently and overlaid on the same grayscale center crop used by the network. A heatmap cannot establish causation. To reproduce it with the original local checkpoint, run `python gradcam.py --weights models/resnet18_cv_best_fold_state.pth`.
+The geometric rule matched the accuracy of always predicting closed. Looking at the individual images explains why. It picked up four open gates and got four closed gates wrong. The smaller CNN found the most open gates, but it classified every closed gate as open.
 
-[Figure provenance](results/gradcam_provenance.json) links the maps to their source crops by file hash.
+I used these photos during development, and several have similar backgrounds. To measure how well the models generalize, I'd keep all photos from each location together and reserve new locations for testing.
 
-## Results on owner photographs
+## Explore the results
 
-| Method | Gate crops |
-|---|---:|
-| ResNet18 | 13/20 — 65% |
-| SmallGateCNN | 6/20 — 30% |
-| Symmetry/gap baseline | 11/20 — 55% |
-| Always predict closed | 11/20 — 55% |
-
-The 20 crops include 9 open and 11 closed gates. Several share similar surroundings. They were explored during development, so the results are descriptive.
-
-The geometric baseline uses a maximum image side of 640 pixels, without tuning on these labels. It can abstain when no usable structure is found. Model softmax scores are uncalibrated. No model was retrained for this evaluation.
-
-Open `results/gallery.html` for a portable gallery with an error filter. `results/photos_evaluation.json` includes predictions, confusion matrices, macro F1 and checkpoint hashes.
+After cloning the repository, open [results/gallery.html](results/gallery.html) in a browser. The gallery works offline and lets you filter for images where at least one method made a mistake. The [evaluation file](results/photos_evaluation.json) contains the predictions, confusion matrices and macro F1 scores.
 
 ## Installation
 
-Python 3.11 is used for local validation. From this folder:
+I tested the project with Python 3.11. Run these commands from the repository root.
 
 ```bash
 python -m venv .venv
@@ -64,60 +55,50 @@ python -m pip install -r requirements.txt
 
 `requirements-cpu.txt` selects CPU builds of PyTorch and torchvision. For other hardware, install compatible builds separately.
 
-## Image demo
+## Try the geometric method
 
-**Trained checkpoints are not included in the public folder.** The original training data are private; the package does not assume permission to redistribute their derived checkpoints. A matching local checkpoint is required for neural inference. The gallery and recorded results can be inspected without it. No model is downloaded automatically.
+This example runs without trained weights.
+
+```bash
+python geometry_gap.py --data-root PhotosInTheWild --output-root outputs/geometry --limit 1
+```
+
+The script uses the source resolution and can return an ambiguous result if it can't find the gate structure. For the comparison above I limited the longest side to 640 pixels, which can change the result.
+
+## Classify a photo
+
+The neural models require a compatible checkpoint. I haven't included the weights in this repository. Use a photo of a single gate or select one with `--crop LEFT TOP RIGHT BOTTOM` in pixels after image orientation is applied.
 
 ```bash
 python demo.py --image "PhotosInTheWild/open/gate_12.jpg" --weights models/resnet18_cv_best_fold_state.pth --output outputs/example
 ```
 
-The command saves an annotated PNG and JSON class probabilities. `--crop LEFT TOP RIGHT BOTTOM` optionally selects one gate in displayed image coordinates. Image orientation is respected. The input must show a relevant gate: there is no out-of-distribution detector or automatic gate localization.
+The script detects the architecture from the checkpoint and saves an annotated PNG and a JSON file with the class scores. For both networks I used grayscale images, resized and center-cropped in [model.py](model.py).
 
-Both recovered architectures are recognized from their state dictionaries. The compact model has two convolutional blocks and global average pooling. The recovered models use the grayscale preprocessing from the research notebook, including tensor resize and center crop. Legacy RGB checkpoints containing model metadata remain supported.
+## Run the comparison
 
-## Reproduce the comparison
-
-With both local checkpoints:
+With both checkpoints available locally, run the following commands to evaluate the models on CPU and build the gallery. The evaluation uses fixed weights and thresholds.
 
 ```bash
 python evaluate_photos.py --photos PhotosInTheWild --weights models/resnet18_cv_best_fold_state.pth models/smallgatecnn_cv_best_fold_state.pth --geometry --output outputs/photos_evaluation.json
 python gallery.py --photos PhotosInTheWild --results outputs/photos_evaluation.json --output outputs/gallery.html
 ```
 
-The evaluator processes the authorized crops, uses CPU inference, and does not fit models or select thresholds. Exact checkpoint hashes are in the results file. Geometry can also run independently, without a trained checkpoint:
+To regenerate the heatmaps, run `python gradcam.py --weights models/resnet18_cv_best_fold_state.pth`. The script checks the hashes of the checkpoint and photos against the recorded evaluation.
 
-```bash
-python geometry_gap.py --data-root PhotosInTheWild --output-root outputs/geometry --limit 1
-```
+## Training and tests
 
-That standalone geometry command preserves the source resolution; the comparison above explicitly uses 640 pixels. Results can differ with scale.
+I used two convolutional blocks and global average pooling for [SmallGateCNN](model.py). It has 19,714 parameters compared with 11,177,538 for ResNet18.
 
-## Code and validation
-
-- `model.py`: checkpoint loading, ResNet18/SmallGateCNN and deterministic preprocessing.
-- `demo.py`: single-image inference with optional crop and visual output.
-- `evaluate_photos.py`: crop evaluation without random resplitting.
-- `gallery.py`: self-contained visual error report, with photo hash verification.
-- `geometry_gap.py`: exploratory symmetry/gap baseline with an ambiguous outcome.
-- `training.py`: reusable epoch and early-stopping helpers; this is not a complete training CLI.
-- `evaluate.py`: legacy development evaluator; recovered CV checkpoints are explicitly rejected for reconstructed 70/15/15 partitions.
-
-The training helper deep-copies the best epoch's weights, including when its accuracy is zero. This prevents subsequent epochs from changing the saved state. It does not repair previously exported checkpoints. The research notebook also contains a cell that can overwrite the chosen ResNet fold; checkpoint names alone therefore do not establish which selection procedure produced the saved artifact.
+[training.py](training.py) contains the epoch and early stopping functions. I copy the best weights so later updates can't change the saved state. I can't verify which fold produced each saved checkpoint, so I report results for the specific checkpoints identified by their hashes. The older [split evaluator](evaluate.py) uses a reconstructed 70/15/15 split and rejects cross-validation checkpoints.
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Tests cover equivalence with notebook preprocessing, checkpoint loading, pixel scaling, invalid inputs, best-epoch preservation and geometric abstention. They do not establish real-world model accuracy.
+The tests cover preprocessing, checkpoint loading, pixel scaling, invalid inputs, best-epoch preservation and ambiguous geometric predictions.
 
-## Data and scope
+## License
 
-The owner authorized these 20 gate crops from PhotosInTheWild. The [manifest](photos_manifest.json) records their public identifiers and file hashes. The photographs retain their own copyright.
-
-The public folder excludes the private interview dataset, original notebooks with outputs, original task documents, trained weights and local environments. The photographs retain their original file contents and metadata. Code is distributed under MIT; the photographs remain copyright Pedro Gonzalez Contreras and are not covered by the code license.
-
-The main next steps are collecting additional scenes, recording scene/device groups, retraining with persistent split manifests and evaluating on a genuinely unseen capture session. The current result is useful as a study of domain shift and failure analysis, not a claim of production readiness.
-
-See [Guía en español](GUIA_ES.md) and [English guide](GUIDE_EN.md).
+[MIT](LICENSE) applies to the code. Photographs © Pedro Gonzalez Contreras, all rights reserved.

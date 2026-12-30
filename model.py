@@ -24,7 +24,7 @@ class SmallGateCNN(nn.Module):
 class Model:
     """Load a trusted local checkpoint; never downloads or trains a model.
 
-    Recovered fold checkpoints use grayscale notebook preprocessing. Legacy
+    Cross-validation checkpoints use grayscale preprocessing. Legacy
     checkpoints with model metadata use the original RGB preprocessing unless
     explicitly overridden. Probability scores are softmax, not calibrated risk.
     """

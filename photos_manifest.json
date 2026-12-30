@@ -1,9 +1,9 @@
 {
-  "source": "Owner-authorized PhotosInTheWild only",
+  "source": "PhotosInTheWild",
   "copyright": "Pedro Gonzalez Contreras. Photographs are not covered by the MIT code license.",
   "capture_count": 20,
   "file_count": 20,
-  "note": "One crop per capture. Capture identifiers are local to this release.",
+  "note": "I cropped each photo to show one gate.",
   "images": [
     {
       "file": "PhotosInTheWild/closed/gate_01.jpg",

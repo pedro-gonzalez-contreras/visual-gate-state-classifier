@@ -1,5 +1,5 @@
 {
-  "protocol": "Descriptive evaluation on owner photos already explored in development. One authorized gate crop per capture. No fitting or tuning in this script.",
+  "protocol": "One gate per photo. I used these photos during development and kept the weights and thresholds fixed for this comparison.",
   "geometry_max_side": 640,
   "models": {
     "resnet18": {
