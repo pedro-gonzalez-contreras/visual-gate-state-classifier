@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+outputs/
+models/
+private_data/
+data/
+*.pth
+*.pt
+*.jpg
+*.jpeg
+*.png
+*.pdf
+.env
+.env.*
+
+# Only owner-authorized photo folders may be included in the public package.
+!PhotosInTheWild/**/*.jpg
+!assets/gradcam/*.png

@@ -1,0 +1,99 @@
+{
+  "method": "Grad-CAM on the predicted class logit using the locally recovered ResNet18 checkpoint",
+  "layer": "layer4[-1]",
+  "alignment": "Both heatmap and grayscale background use the same 224 by 224 input.",
+  "figures": [
+    {
+      "file": "assets/gradcam/closed_gates.png",
+      "sha256": "944a5576b15c0fa9fd0430e6efe5596182a214ed708444fd03fb88e4983d0082",
+      "authorized_source_photos": [
+        {
+          "image": "PhotosInTheWild/closed/gate_01.jpg",
+          "sha256": "caef4ce178acd7f7c0f71277a0ed7fbe7946632ba0ab0f8497fa7ed502146a91"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_02.jpg",
+          "sha256": "971b305f802efedb8c80d4b29907650005bc96beae4c14aa73f0b40b889facd7"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_03.jpg",
+          "sha256": "2805783e6feef281877dbbf5696692128f9cd5054e730fa88db4d77608612f2f"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_04.jpg",
+          "sha256": "b1c1ba72bc6566d6176a3294b598f6fcda9a043cc1f0b96ef735b80da6ead7c8"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_05.jpg",
+          "sha256": "ff8904ed3cdbbdfb67b23cb25571ff6ef9a3bc07344b24f2b59639c2cca52d32"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_06.jpg",
+          "sha256": "a42be0f9de608ad96fedcdc49d8d5d1daebc7f3a8dd20c7f45cb407ccf4accce"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_07.jpg",
+          "sha256": "043a1a02d4ecaa9cf991ca01221b2288b59d0f8984cd8d9f4a2d2bdf3a978cda"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_08.jpg",
+          "sha256": "e1c85b135ab4ddd1a197cc9ef40c2c06727bf685e63645b5ce6d53f2425af7fb"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_09.jpg",
+          "sha256": "e2f8975406117b0f8bd266818662be76212c165205933b4e9f5e8e6a881b9e60"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_10.jpg",
+          "sha256": "46f35378e1ce50fddd443923a9041ecc3ed7d746e44e5e31b15591ba084ba25d"
+        },
+        {
+          "image": "PhotosInTheWild/closed/gate_11.jpg",
+          "sha256": "877d6a02fdcb4a4fa6941075d5177260dc81e63df4d04acf5e3b4ee436fad01d"
+        }
+      ]
+    },
+    {
+      "file": "assets/gradcam/open_gates.png",
+      "sha256": "4222b0536d1eb7748b2971802db27b2fead63e4fe526dc0e38209efb0af1be2f",
+      "authorized_source_photos": [
+        {
+          "image": "PhotosInTheWild/open/gate_12.jpg",
+          "sha256": "f79f7d3d2efebccd26484588cd3a34fc35eff0c1eb60719c5be54f2b80b4e8eb"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_13.jpg",
+          "sha256": "b4a572ee75c2f3120be7c273b23c1f4ba6f61a9f3789b7690100d660c6f68579"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_14.jpg",
+          "sha256": "fa00c0323cd9a591487a94039e3b536ed3f0096b9514d6fc4c56e55020b00c29"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_15.jpg",
+          "sha256": "fbf09cfd4074a797904f0e2ec41672b050f4d03aa4d01e84dd056a45b4a92234"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_16.jpg",
+          "sha256": "6bc3a66531be8a46695d998b33279db53cd6ff96c2a868b1f019e654e5097fc8"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_17.jpg",
+          "sha256": "dc2ee2cba662fd6560fe75d281839ec07d54bbd37794d17616574f8d3c83a14b"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_18.jpg",
+          "sha256": "664501ce99f53809b93d009dceda5b3cf9ece58ec1712d03cc4d46484e7d65df"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_19.jpg",
+          "sha256": "b3df102b58a5b1da0afd8dbf17b015113049f3bcef60f15a2bb6daeeaa1bbf95"
+        },
+        {
+          "image": "PhotosInTheWild/open/gate_20.jpg",
+          "sha256": "5adcc64927e5665b9cb9f0e3aafa6e619d8763c4f0a5890fe250031ca7616792"
+        }
+      ]
+    }
+  ]
+}

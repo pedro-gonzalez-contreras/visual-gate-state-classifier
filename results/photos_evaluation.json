@@ -1,0 +1,589 @@
+{
+  "protocol": "Descriptive evaluation on owner photos already explored in development. One authorized gate crop per capture. No fitting or tuning in this script.",
+  "geometry_max_side": 640,
+  "models": {
+    "resnet18": {
+      "sha256": "e5db0d326e8c909c51342757a9cb660535b3fa9ca8854f438107276c50551f9c",
+      "parameters": 11177538,
+      "grayscale": true
+    },
+    "smallgatecnn": {
+      "sha256": "5a8d8e585c99e4d3f7113f1945e8202732918d203a2ac4237a6acf241946a28f",
+      "parameters": 19714,
+      "grayscale": true
+    }
+  },
+  "metrics": {
+    "crop": {
+      "resnet18": {
+        "samples": 20,
+        "correct": 13,
+        "accuracy": 0.65,
+        "macro_f1": 0.561128526645768,
+        "abstentions": 0,
+        "confusion_labels": [
+          "closed",
+          "open",
+          "ambiguous"
+        ],
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            7,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "smallgatecnn": {
+        "samples": 20,
+        "correct": 6,
+        "accuracy": 0.3,
+        "macro_f1": 0.23076923076923078,
+        "abstentions": 0,
+        "confusion_labels": [
+          "closed",
+          "open",
+          "ambiguous"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            3,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "geometry": {
+        "samples": 20,
+        "correct": 11,
+        "accuracy": 0.55,
+        "macro_f1": 0.5396419437340154,
+        "abstentions": 0,
+        "confusion_labels": [
+          "closed",
+          "open",
+          "ambiguous"
+        ],
+        "confusion_matrix": [
+          [
+            7,
+            4,
+            0
+          ],
+          [
+            5,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "images": [
+    {
+      "image": "closed/gate_01.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "caef4ce178acd7f7c0f71277a0ed7fbe7946632ba0ab0f8497fa7ed502146a91",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9639943242073059,
+          "open": 0.036005742847919464
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.4574739336967468,
+          "open": 0.542526125907898
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.11 below 0.35; axis-based: open (gap_ratio=0.93 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_02.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "971b305f802efedb8c80d4b29907650005bc96beae4c14aa73f0b40b889facd7",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9464626312255859,
+          "open": 0.053537365049123764
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.46617987751960754,
+          "open": 0.5338200926780701
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.07 below 0.35; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_03.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "2805783e6feef281877dbbf5696692128f9cd5054e730fa88db4d77608612f2f",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9943138360977173,
+          "open": 0.005686190444976091
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.25477275252342224,
+          "open": 0.7452272176742554
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.98 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_04.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "b1c1ba72bc6566d6176a3294b598f6fcda9a043cc1f0b96ef735b80da6ead7c8",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9260713458061218,
+          "open": 0.07392860949039459
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.24838483333587646,
+          "open": 0.7516151666641235
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.11 below 0.35; axis-based: open (gap_ratio=0.96 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_05.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "ff8904ed3cdbbdfb67b23cb25571ff6ef9a3bc07344b24f2b59639c2cca52d32",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9468392133712769,
+          "open": 0.05316082760691643
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.25626614689826965,
+          "open": 0.743733823299408
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.99 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_06.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "a42be0f9de608ad96fedcdc49d8d5d1daebc7f3a8dd20c7f45cb407ccf4accce",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9418849349021912,
+          "open": 0.058115098625421524
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.24830181896686554,
+          "open": 0.7516982555389404
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.99 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_07.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "043a1a02d4ecaa9cf991ca01221b2288b59d0f8984cd8d9f4a2d2bdf3a978cda",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9966664910316467,
+          "open": 0.003333522705361247
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.26679202914237976,
+          "open": 0.7332080006599426
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.98 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_08.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "e1c85b135ab4ddd1a197cc9ef40c2c06727bf685e63645b5ce6d53f2425af7fb",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9711884260177612,
+          "open": 0.02881160005927086
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.3116476535797119,
+          "open": 0.6883523464202881
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.98 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_09.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "e2f8975406117b0f8bd266818662be76212c165205933b4e9f5e8e6a881b9e60",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9633889198303223,
+          "open": 0.03661107271909714
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.3185524046421051,
+          "open": 0.6814476251602173
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_10.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "46f35378e1ce50fddd443923a9041ecc3ed7d746e44e5e31b15591ba084ba25d",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9939959049224854,
+          "open": 0.006004079710692167
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.39276358485221863,
+          "open": 0.6072364449501038
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.92 > 0.35)"
+      }
+    },
+    {
+      "image": "closed/gate_11.jpg",
+      "view": "crop",
+      "label": "closed",
+      "sha256": "877d6a02fdcb4a4fa6941075d5177260dc81e63df4d04acf5e3b4ee436fad01d",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9680629372596741,
+          "open": 0.03193708881735802
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.4676554799079895,
+          "open": 0.5323445200920105
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.31 below 0.35; axis-based: open (gap_ratio=0.99 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_12.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "f79f7d3d2efebccd26484588cd3a34fc35eff0c1eb60719c5be54f2b80b4e8eb",
+      "resnet18": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.2665862739086151,
+          "open": 0.7334137558937073
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.3987436890602112,
+          "open": 0.6012563109397888
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_13.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "b4a572ee75c2f3120be7c273b23c1f4ba6f61a9f3789b7690100d660c6f68579",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9236341714859009,
+          "open": 0.07636579871177673
+        }
+      },
+      "smallgatecnn": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.5099667310714722,
+          "open": 0.49003323912620544
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.19 below 0.35; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_14.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "fa00c0323cd9a591487a94039e3b536ed3f0096b9514d6fc4c56e55020b00c29",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9802456498146057,
+          "open": 0.019754303619265556
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.3403244912624359,
+          "open": 0.6596755385398865
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_15.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "fbf09cfd4074a797904f0e2ec41672b050f4d03aa4d01e84dd056a45b4a92234",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.8558987379074097,
+          "open": 0.14410123229026794
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.3426443934440613,
+          "open": 0.6573556065559387
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_16.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "6bc3a66531be8a46695d998b33279db53cd6ff96c2a868b1f019e654e5097fc8",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9328750967979431,
+          "open": 0.06712493300437927
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.33002951741218567,
+          "open": 0.6699705123901367
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_17.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "dc2ee2cba662fd6560fe75d281839ec07d54bbd37794d17616574f8d3c83a14b",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.8304378390312195,
+          "open": 0.1695621907711029
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.36708396673202515,
+          "open": 0.6329160332679749
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.08 below 0.35; axis-based: open (gap_ratio=0.90 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_18.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "664501ce99f53809b93d009dceda5b3cf9ece58ec1712d03cc4d46484e7d65df",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.9131617546081543,
+          "open": 0.08683828264474869
+        }
+      },
+      "smallgatecnn": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.5025483965873718,
+          "open": 0.4974515736103058
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.24 below 0.35; axis-based: open (gap_ratio=0.83 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_19.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "b3df102b58a5b1da0afd8dbf17b015113049f3bcef60f15a2bb6daeeaa1bbf95",
+      "resnet18": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.8582976460456848,
+          "open": 0.141702339053154
+        }
+      },
+      "smallgatecnn": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.4461195468902588,
+          "open": 0.553880512714386
+        }
+      },
+      "geometry": {
+        "label": "closed",
+        "reason": "pair-based: gap_ratio=0.04 < 0.15; axis-based: open (gap_ratio=0.97 > 0.35)"
+      }
+    },
+    {
+      "image": "open/gate_20.jpg",
+      "view": "crop",
+      "label": "open",
+      "sha256": "5adcc64927e5665b9cb9f0e3aafa6e619d8763c4f0a5890fe250031ca7616792",
+      "resnet18": {
+        "label": "open",
+        "probabilities": {
+          "closed": 0.34805652499198914,
+          "open": 0.6519435048103333
+        }
+      },
+      "smallgatecnn": {
+        "label": "closed",
+        "probabilities": {
+          "closed": 0.5058640837669373,
+          "open": 0.49413588643074036
+        }
+      },
+      "geometry": {
+        "label": "open",
+        "reason": "pair-based: area ratio 0.15 below 0.35; axis-based: open (gap_ratio=0.50 > 0.35)"
+      }
+    }
+  ]
+}
